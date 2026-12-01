@@ -42,6 +42,7 @@
       <li><a href="#movimiento">Movimiento</a></li>
       <li><a href="#voz">Voz y tono</a></li>
       <li><a href="#etiqueta">Etiqueta de envío</a></li>
+      <li><a href="#carnet">Carnet del repartidor</a></li>
       <li><a href="#descargas">Descargas</a></li>
     </ol>
   </nav>
@@ -326,16 +327,28 @@
       <ul class="rules">
         <li><b>Lo del repartidor, primero y grande</b>: nombre, dirección (máximo 2 líneas) y celular a la izquierda; a la derecha el destino (localidad grande y municipio con el pin) y el cobro, a juego. No lleva "Desde" ni zona: todos los pedidos salen del mismo lugar.</li>
         <li><b>El cobro se ve de lejos</b>: bloque relleno con el valor si hay que cobrar ("Cobrar · $45.000"); solo contorno y "No cobrar" si ya está pagado.</li>
-        <li><b>Código de barras Code 128</b> con el código del pedido (3 letras + 7 números, p. ej. <code>LOE-0001042</code>). El código se escribe solo una vez, arriba. Lo lee una pistola o la cámara del celular. Siempre en negro sobre blanco, también en la versión a color.</li>
+        <li><b>Código de barras Code 128</b> con la guía del pedido (10 números: 9 de consecutivo + 1 de verificación, p. ej. <code>100 000 0008</code>). El código se escribe solo una vez, arriba. Lo lee una pistola o la cámara del celular. Siempre en negro sobre blanco, también en la versión a color.</li>
         <li><b>Imprimir al 100 %</b>, papel de 100 × 50 mm y márgenes en "Ninguno". En la versión tinta no se usan grises claros: en térmica se pierden.</li>
         <li><b>Sin datos de más</b>: no se imprimen correos, documentos ni la tarifa. Las notas van en una sola línea; si el texto es largo se corta con "…".</li>
       </ul>
-      <p class="note">Para imprimir: <a href="etiquetas/?version=tinta" target="_blank" rel="noopener">etiquetas/?version=tinta</a> o <a href="etiquetas/?version=color" target="_blank" rel="noopener">?version=color</a>. La app la abre con los datos del pedido (<code>?datos=</code> con el JSON del pedido, o campos sueltos como <code>?codigo=LOE-0001042&amp;nombre=…&amp;cobro=45000</code>).</p>
+      <p class="note">Para imprimir: <a href="etiquetas/?version=tinta" target="_blank" rel="noopener">etiquetas/?version=tinta</a> o <a href="etiquetas/?version=color" target="_blank" rel="noopener">?version=color</a>. La app la abre con los datos del pedido (<code>?datos=</code> con el JSON del pedido, o campos sueltos como <code>?codigo=1000000008&amp;nombre=…&amp;cobro=45000</code>).</p>
     </section>
 
-    <!-- ============ 11 DESCARGAS ============ -->
-    <section class="sec" id="descargas" aria-labelledby="t-desc">
+    <!-- ============ 11 CARNET DEL REPARTIDOR ============ -->
+    <section class="sec" id="carnet" aria-labelledby="t-carnet">
       <p class="num">11</p>
+      <h2 id="t-carnet">Carnet del repartidor</h2>
+      <p class="lead">Cada paso del paquete lo confirma quien lo recibe escaneando el <b>código del repartidor</b>: el comercio al entregárselo, la bodega al recibirlo y al entregarle lo que va a repartir. Tiene dos piezas.</p>
+      <ul class="rules">
+        <li><b>En la app (lo que se escanea):</b> código de barras Code 128 con la cédula + un código de 6 dígitos que cambia cada 30 segundos. Siempre negro sobre blanco y a todo lo ancho; debajo, la cédula y el código en números grandes para digitarlo, y una barra lima con el tiempo que le queda.</li>
+        <li><b>Impreso (identificación):</b> tamaño cédula (85,6 × 54 mm). Frente: franja azul con el isotipo, foto 3 × 4 con borde lima, logo, etiqueta lima "Repartidor", nombre en Outfit y cédula en mono. Reverso: cómo mostrar el código. No lleva código de barras: el que se escanea solo puede estar en la app porque cambia.</li>
+      </ul>
+      <p class="note">Ver y imprimir: <a href="carnet/" target="_blank" rel="noopener">carnet/</a> · para una persona: <code>carnet/?nombre=Pedro%20Rápido&amp;cedula=1010101010</code>.</p>
+    </section>
+
+    <!-- ============ 12 DESCARGAS ============ -->
+    <section class="sec" id="descargas" aria-labelledby="t-desc">
+      <p class="num">12</p>
       <h2 id="t-desc">Descargas</h2>
       <div class="downloads">
         <a class="dl" href="assets/logo/loentrego-logo-blanco.png" download><span class="dl-prev on-blue"><img src="assets/logo/loentrego-logo-blanco.png" alt=""></span><b>Logo blanco</b><small>PNG transparente · 1383×374</small></a>

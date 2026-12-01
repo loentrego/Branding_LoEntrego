@@ -51,3 +51,7 @@ La app abre la etiqueta con los datos del pedido de dos formas:
 Con `&imprimir` abre directo el cuadro de impresión.
 
 Al imprimir: papel de 100 × 50 mm, márgenes "Ninguno" y escala 100 %.
+
+## Carnet del repartidor
+
+`carnet/` tiene el carnet del repartidor: la versión de la app (código de barras con la cédula + un código de 6 dígitos que cambia cada 30 s, el que escanean el comercio y la bodega) y la versión impresa de identificación (tamaño cédula, sin código de barras). `carnet/carnet.js` es la misma librería de la app (Code 128 juego C y el código de 6 dígitos), sin dependencias.
