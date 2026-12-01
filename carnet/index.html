@@ -37,9 +37,9 @@
   .carnet-cab b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.0625rem; }
   .carnet-cab small { display: block; font-size: .75rem; color: var(--suave); }
   .carnet-barras svg { display: block; width: 100%; height: 96px; }
-  .carnet-num { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 2px 4px; font-family: 'JetBrains Mono', monospace; }
+  .carnet-num { display: flex; justify-content: center; align-items: baseline; margin: 8px 2px 4px; font-family: 'JetBrains Mono', monospace; }
   .carnet-num span { font-size: .875rem; color: var(--suave); letter-spacing: .04em; }
-  .carnet-num b { font-size: 1.75rem; letter-spacing: .08em; }
+  .carnet-num b { font-size: 2.25rem; letter-spacing: .14em; }
   .carnet-tiempo { display: flex; align-items: center; gap: 10px; font-size: .75rem; color: var(--suave); }
   .carnet-tiempo i { flex: 1; height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--lima) calc(var(--p, 1) * 100%), #e6e3f3 0); }
   .tel > p { margin: 12px 6px 2px; color: rgba(255,255,255,.8); font-size: .8125rem; line-height: 1.45; }
@@ -87,24 +87,25 @@
   <div class="tel">
     <h3>Mi código</h3>
     <div class="carnet" id="carnet"></div>
-    <p>Muéstralo en el comercio y en la bodega: lo escanean y confirman con un toque. Si no lo pueden escanear, que escriban tu cédula y el código de 6 dígitos.</p>
+    <p>Muéstralo en el comercio y en la bodega: lo escanean y confirman con un toque. Si no lo pueden escanear, que escriban los 6 números.</p>
   </div>
   <ul class="reglas">
-    <li><b>Qué lleva el código de barras:</b> la cédula del repartidor seguida de un código de 6 dígitos que <b>cambia cada 30 segundos</b>. Así nadie puede usar una foto o una copia del código de otro.</li>
+    <li><b>Qué lleva el código de barras:</b> solo un código de 6 dígitos que <b>cambia cada 30 segundos</b>. No lleva la cédula (es un dato privado): el sistema sabe de quién es buscando entre los repartidores que pueden estar ahí. Una foto o una copia deja de servir en un minuto.</li>
     <li><b>Code 128, juego C</b> (dos números por barra): sale corto y lo lee la cámara de un celular o un lector USB de supermercado.</li>
     <li><b>Siempre negro sobre blanco</b>, también en tema oscuro, y a todo lo ancho de la pantalla. Con el brillo del celular alto se lee mejor.</li>
-    <li><b>Debajo, en números:</b> la cédula y el código separado en dos grupos de 3, para digitarlo si no se puede escanear. La barra verde muestra cuánto falta para que cambie.</li>
+    <li><b>Debajo, en números:</b> el código en dos grupos de 3, grande, para digitarlo si no se puede escanear. La barra verde muestra cuánto falta para que cambie.</li>
+    <li><b>Con calma:</b> al escanearlo, el comercio o la bodega tienen 20 minutos para revisar los paquetes y confirmar, aunque el código del celular ya haya cambiado.</li>
     <li><b>No se imprime:</b> el código cambia cada 30 segundos, así que solo vale en la pantalla del celular del repartidor. Una foto o una copia impresa deja de servir en un minuto.</li>
     <li><b>Funciona sin internet:</b> el celular calcula el código solo. El servidor acepta el código actual y el de hasta 1 minuto atrás, por si el reloj va un poco corrido.</li>
   </ul>
 </main>
 
 
-<script src="carnet.js?v=1"></script>
+<script src="carnet.js?v=2"></script>
 <script>
   (() => {
     const q = new URLSearchParams(location.search);
-    const nombre = q.get('nombre') || 'Pedro Rápido', cedula = (q.get('cedula') || '1010101010').replace(/\D/g, '');
+    const nombre = q.get('nombre') || 'Pedro Rápido';
     // Muestra viva del carnet digital (secreto de ejemplo: no sirve en el sistema real)
     const secreto = '3132333435363738393031323334353637383930';
     let ultimo = '';
@@ -113,9 +114,9 @@
       if (cod !== ultimo) {
         ultimo = cod;
         document.getElementById('carnet').innerHTML = `
-          <div class="carnet-cab"><img src="../assets/isotipo/isotipo-azul.png" alt=""><div><b>${nombre.replace(/[<>&]/g, '')}</b><small>Repartidor · C.C. ${Number(cedula).toLocaleString('es-CO')}</small></div></div>
-          <div class="carnet-barras">${LECarnet.barras(cedula + cod, { alto: 90, modulo: 3 })}</div>
-          <p class="carnet-num"><span>${cedula}</span><b>${cod.slice(0, 3)} ${cod.slice(3)}</b></p>
+          <div class="carnet-cab"><img src="../assets/isotipo/isotipo-azul.png" alt=""><div><b>${nombre.replace(/[<>&]/g, '')}</b><small>Repartidor · LoEntrego</small></div></div>
+          <div class="carnet-barras">${LECarnet.barras(cod, { alto: 90, modulo: 4, margen: 40 })}</div>
+          <p class="carnet-num"><b>${cod.slice(0, 3)} ${cod.slice(3)}</b></p>
           <div class="carnet-tiempo"><i></i><span><b></b> s</span></div>`;
       }
       const t = document.querySelector('.carnet-tiempo');
