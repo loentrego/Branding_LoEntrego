@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Carnet del repartidor · LoEntrego</title>
+<title>Código del repartidor · LoEntrego</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
@@ -78,17 +78,12 @@
 <body>
 
 <div class="barra">
-  <b>Carnet del repartidor</b>
-  <div class="seg" role="group" aria-label="Versión">
-    <button type="button" data-ver="digital" aria-pressed="true">En la app</button>
-    <button type="button" data-ver="fisico" aria-pressed="false">Para imprimir</button>
-  </div>
-  <button type="button" class="imprimir" id="imprimir" hidden onclick="window.print()">Imprimir</button>
+  <b>Código del repartidor · en la app</b>
 </div>
 
 <!-- ============ DIGITAL ============ -->
 <main class="hoja" id="digital">
-  <h2>En la app: el código que se escanea</h2>
+  <h2>Solo en la pantalla del celular: no se imprime</h2>
   <div class="tel">
     <h3>Mi código</h3>
     <div class="carnet" id="carnet"></div>
@@ -99,45 +94,17 @@
     <li><b>Code 128, juego C</b> (dos números por barra): sale corto y lo lee la cámara de un celular o un lector USB de supermercado.</li>
     <li><b>Siempre negro sobre blanco</b>, también en tema oscuro, y a todo lo ancho de la pantalla. Con el brillo del celular alto se lee mejor.</li>
     <li><b>Debajo, en números:</b> la cédula y el código separado en dos grupos de 3, para digitarlo si no se puede escanear. La barra verde muestra cuánto falta para que cambie.</li>
+    <li><b>No se imprime:</b> el código cambia cada 30 segundos, así que solo vale en la pantalla del celular del repartidor. Una foto o una copia impresa deja de servir en un minuto.</li>
     <li><b>Funciona sin internet:</b> el celular calcula el código solo. El servidor acepta el código actual y el de hasta 1 minuto atrás, por si el reloj va un poco corrido.</li>
   </ul>
 </main>
 
-<!-- ============ FÍSICO ============ -->
-<main class="hoja" id="fisico" hidden>
-  <h2>Para imprimir: carnet de identificación (tamaño cédula)</h2>
-  <div class="tarjetas">
-    <div class="card frente">
-      <div class="franja"><img src="../assets/isotipo/isotipo-blanco.png" alt=""></div>
-      <div class="foto" aria-hidden="true">FOTO<br>3 × 4</div>
-      <div class="datos">
-        <img class="logo" src="../assets/logo/loentrego-logo-tinta.png" alt="LoEntrego">
-        <span class="rol">Repartidor</span>
-        <span class="nombre" id="f-nombre">Nombre del repartidor</span>
-        <span class="cc" id="f-cc">C.C. 0.000.000.000</span>
-        <span class="pie">Logística de última milla · Bogotá</span>
-      </div>
-    </div>
-    <div class="card reverso">
-      <b>Para entregar y recibir paquetes</b>
-      <ol>
-        <li>Abre la app LoEntrego y toca <b>Mi código</b>.</li>
-        <li>En el comercio y en la bodega lo escanean y confirman con un toque.</li>
-        <li>Este carnet sirve para identificarte; el código que se escanea está en la app.</li>
-      </ol>
-      <div class="contacto"><span>¿Dudas? contacto@loentrego.com</span><span>loentrego.com</span></div>
-    </div>
-  </div>
-  <p class="nota">El carnet impreso <b>identifica</b> al repartidor (foto, nombre y cédula); <b>no lleva código de barras</b>, porque el que se escanea cambia cada 30 segundos y solo puede estar en la app. Para imprimir el de una persona: <code>carnet/?nombre=Pedro%20Rápido&amp;cedula=1010101010</code>. Imprimir al 100 %, en cartulina o PVC de 85,6 × 54 mm, márgenes en "Ninguno".</p>
-</main>
 
 <script src="carnet.js?v=1"></script>
 <script>
   (() => {
     const q = new URLSearchParams(location.search);
     const nombre = q.get('nombre') || 'Pedro Rápido', cedula = (q.get('cedula') || '1010101010').replace(/\D/g, '');
-    document.getElementById('f-nombre').textContent = q.get('nombre') || 'Nombre del repartidor';
-    document.getElementById('f-cc').textContent = 'C.C. ' + (q.get('cedula') ? Number(cedula).toLocaleString('es-CO') : '0.000.000.000');
     // Muestra viva del carnet digital (secreto de ejemplo: no sirve en el sistema real)
     const secreto = '3132333435363738393031323334353637383930';
     let ultimo = '';
@@ -155,14 +122,6 @@
       t.querySelector('b').textContent = seg; t.querySelector('i').style.setProperty('--p', seg / LECarnet.PASO);
     }
     pintar(); setInterval(pintar, 1000);
-    // Versión
-    document.querySelectorAll('[data-ver]').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('[data-ver]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.getElementById('digital').hidden = b.dataset.ver !== 'digital';
-      document.getElementById('fisico').hidden = b.dataset.ver !== 'fisico';
-      document.getElementById('imprimir').hidden = b.dataset.ver !== 'fisico';
-    }));
-    if (q.get('version') === 'fisico' || q.get('nombre')) document.querySelector('[data-ver="fisico"]').click();
   })();
 </script>
 </body>
